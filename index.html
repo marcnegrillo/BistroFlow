@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BistroFlow — Fine Dining Experience</title>
+  <meta name="description" content="BistroFlow — A premium dining destination in the heart of the city. Reserve your table today." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loading-screen">
+    <div class="loading-logo">BistroFlow</div>
+    <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+    <p class="loading-tagline">Crafting your experience</p>
+  </div>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ===== PROGRESS BAR ===== -->
+  <div id="progress-bar"></div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- ===== FLOATING RESERVE BUTTON ===== -->
+  <a href="#reservation" id="float-reserve">
+    <i class="fa-solid fa-utensils"></i>
+    Reserve Table
+  </a>
+
+  <!-- ============================= NAVBAR ============================= -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      BistroFlow
+      <span>Fine Dining</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="dark-mode-toggle" id="dm-toggle" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+      <a href="#reservation" class="btn-nav-reserve">Reserve</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#about"><i class="fa-solid fa-circle-info"></i> About Us</a>
+    <a href="#menu"><i class="fa-solid fa-utensils"></i> Our Menu</a>
+    <a href="#gallery"><i class="fa-solid fa-images"></i> Gallery</a>
+    <a href="#testimonials"><i class="fa-solid fa-star"></i> Reviews</a>
+    <a href="#faq"><i class="fa-solid fa-question-circle"></i> FAQ</a>
+    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+    <a href="#reservation" class="btn-primary" style="justify-content:center;margin-top:8px">Reserve a Table</a>
+  </div>
+
+  <main>
+
+  <!-- ============================= HERO ============================= -->
+  <section id="hero">
+    <div class="hero-video-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80"
+        alt="BistroFlow restaurant ambiance"
+        loading="eager"
+      />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. 2019 · Fine Dining</p>
+      <h1 class="hero-title">
+        Where Every Dish<br>
+        Tells a <em id="typed-text" class="typed-text">Story</em>
+      </h1>
+      <p class="hero-desc">
+        Experience the art of elevated cuisine in an atmosphere of warmth and sophistication. 
+        Seasonal ingredients, masterful technique, unforgettable moments.
+      </p>
+      <div class="hero-cta">
+        <a href="#reservation" class="btn-primary">
+          <i class="fa-solid fa-calendar-check"></i>
+          Reserve a Table
+        </a>
+        <a href="#menu" class="btn-outline">
+          <i class="fa-solid fa-book-open"></i>
+          View Menu
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">12+</span>
+        <span class="hero-stat-label">Signature Dishes</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">5</span>
+        <span class="hero-stat-label">Years of Excellence</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">98%</span>
+        <span class="hero-stat-label">Happy Guests</span>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ===== OPENING HOURS STRIP ===== -->
+  <div class="hours-strip">
+    <div class="hours-strip-item"><i class="fa-solid fa-clock"></i> Mon–Thu: 12:00 PM – 10:00 PM</div>
+    <div class="hours-strip-item"><i class="fa-solid fa-clock"></i> Fri–Sat: 12:00 PM – 11:30 PM</div>
+    <div class="hours-strip-item"><i class="fa-solid fa-clock"></i> Sunday: 1:00 PM – 9:00 PM</div>
+    <div class="hours-strip-item"><i class="fa-solid fa-phone"></i> +1 (555) 820-4400</div>
+  </div>
+
+  <!-- ============================= ABOUT ============================= -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal-left">
+        <img
+          src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80"
+          alt="BistroFlow interior"
+          class="about-image-main"
+          loading="lazy"
+        />
+        <div class="about-image-badge">
+          <span class="num">5+</span>
+          <span class="label">Years of<br>Excellence</span>
+        </div>
+      </div>
+
+      <div class="about-content reveal-right">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">Born from <em style="font-style:italic;color:var(--gold)">Passion</em>,<br>Refined by Time</h2>
+        <p class="section-subtitle" style="margin-bottom:20px">
+          BistroFlow was founded in 2019 by Chef Marcus Ellroy with a single belief: that dining should be a journey, not just a meal. Nestled in the heart of the city, our restaurant weaves together flavors from Mediterranean coasts, Asian spice routes, and American heartland kitchens.
+        </p>
+        <p class="section-subtitle">
+          Every plate that leaves our kitchen carries with it hours of preparation, seasonal sourcing, and an obsessive attention to the harmony of flavors. We don't just feed our guests — we invite them into a story.
+        </p>
+
+        <div class="about-mission">
+          <p>"Our mission is simple: to transform every visit into a memory. From the first amuse-bouche to the final petit four, BistroFlow is a stage where food becomes art."</p>
+        </div>
+
+        <div class="about-chef">
+          <img
+            src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&q=80"
+            alt="Chef Marcus Ellroy"
+            loading="lazy"
+          />
+          <div>
+            <div class="about-chef-name">Chef Marcus Ellroy</div>
+            <div class="about-chef-title">Executive Chef & Founder</div>
+            <div class="about-chef-quote">"The best ingredient? The moment a guest closes their eyes on that first bite."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= MENU ============================= -->
+  <section id="menu">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Featured Menu</p>
+      <h2 class="section-title">Crafted with <span class="text-gold">Intention</span></h2>
+      <p class="section-subtitle">Every dish is a dialogue between season, technique, and memory. Browse our rotating menu of signature creations.</p>
+    </div>
+
+    <div class="menu-filters reveal">
+      <button class="filter-btn active" data-filter="all">All Dishes</button>
+      <button class="filter-btn" data-filter="appetizer">Appetizers</button>
+      <button class="filter-btn" data-filter="main">Main Course</button>
+      <button class="filter-btn" data-filter="dessert">Desserts</button>
+      <button class="filter-btn" data-filter="drinks">Drinks</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <!-- APPETIZERS -->
+      <div class="menu-card reveal shimmer" data-category="appetizer">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80" alt="Tuna Tartare" loading="lazy" />
+          <span class="menu-card-badge">Appetizer</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Tuna Tartare</span>
+            <span class="menu-card-price">$18</span>
+          </div>
+          <p class="menu-card-desc">Bluefin tuna, avocado mousse, ponzu gel, crispy sesame tuile, micro shiso.</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal shimmer" data-category="appetizer">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1576577445504-6af96477db52?w=600&q=80" alt="Burrata" loading="lazy" />
+          <span class="menu-card-badge">Appetizer</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Heirloom Burrata</span>
+            <span class="menu-card-price">$16</span>
+          </div>
+          <p class="menu-card-desc">Creamy burrata, slow-roasted tomatoes, aged balsamic, fresh basil oil, fleur de sel.</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal shimmer" data-category="appetizer">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Truffle Arancini" loading="lazy" />
+          <span class="menu-card-badge">Appetizer</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Truffle Arancini</span>
+            <span class="menu-card-price">$14</span>
+          </div>
+          <p class="menu-card-desc">Black truffle risotto balls, fontina center, saffron aioli, crispy parmesan.</p>
+        </div>
+      </div>
+
+      <!-- MAINS -->
+      <div class="menu-card reveal shimmer" data-category="main">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Wagyu Ribeye" loading="lazy" />
+          <span class="menu-card-badge">Main Course</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Wagyu Ribeye</span>
+            <span class="menu-card-price">$68</span>
+          </div>
+          <p class="menu-card-desc">A5 Wagyu, bone marrow butter, charred shallot jus, crispy pommes, watercress salad.</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal shimmer" data-category="main">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80" alt="Pan-Seared Salmon" loading="lazy" />
+          <span class="menu-card-badge">Main Course</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Atlantic Salmon</span>
+            <span class="menu-card-price">$38</span>
+          </div>
+          <p class="menu-card-desc">Pan-seared fillet, lemon beurre blanc, caperberries, fennel confit, forbidden rice.</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal shimmer" data-category="main">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80" alt="Duck Confit" loading="lazy" />
+          <span class="menu-card-badge">Main Course</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Duck Confit</span>
+            <span class="menu-card-price">$42</span>
+          </div>
+          <p class="menu-card-desc">72-hour confit duck leg, cherry gastrique, pomme purée, wilted spinach, crispy skin.</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal shimmer" data-category="main">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&q=80" alt="Mushroom Risotto" loading="lazy" />
+          <span class="menu-card-badge">Main Course</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Wild Mushroom Risotto</span>
+            <span class="menu-card-price">$28</span>
+          </div>
+          <p class="menu-card-desc">Porcini & chanterelle risotto, aged parmesan foam, truffle oil, crispy sage. (V)</p>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-card reveal shimmer" data-category="dessert">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Chocolate Fondant" loading="lazy" />
+          <span class="menu-card-badge">Dessert</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Dark Chocolate Fondant</span>
+            <span class="menu-card-price">$14</span>
+          </div>
+          <p class="menu-card-desc">Valrhona 70% fondant, molten center, vanilla bean gelato, caramel tuile, sea salt.</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal shimmer" data-category="dessert">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Crème Brûlée" loading="lazy" />
+          <span class="menu-card-badge">Dessert</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Lavender Crème Brûlée</span>
+            <span class="menu-card-price">$12</span>
+          </div>
+          <p class="menu-card-desc">Provençal lavender custard, torched sugar crust, fresh berries, candied violet.</p>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="menu-card reveal shimmer" data-category="drinks">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80" alt="Signature Cocktail" loading="lazy" />
+          <span class="menu-card-badge">Drinks</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Midnight Boulevardier</span>
+            <span class="menu-card-price">$16</span>
+          </div>
+          <p class="menu-card-desc">Bourbon, Campari, sweet vermouth, activated charcoal smoke, orange peel twist.</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal shimmer" data-category="drinks">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80" alt="Signature Wine" loading="lazy" />
+          <span class="menu-card-badge">Drinks</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">BistroFlow Rosé</span>
+            <span class="menu-card-price">$14</span>
+          </div>
+          <p class="menu-card-desc">House-selected Provence Rosé, dry and mineral with notes of peach, rose, and citrus zest.</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal shimmer" data-category="drinks">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?w=600&q=80" alt="Mocktail" loading="lazy" />
+          <span class="menu-card-badge">Drinks</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-head">
+            <span class="menu-card-name">Garden Elixir</span>
+            <span class="menu-card-price">$10</span>
+          </div>
+          <p class="menu-card-desc">Cucumber, elderflower, lime, fresh mint, sparkling yuzu water. Alcohol-free.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================= RESERVATION ============================= -->
+  <section id="reservation">
+    <div class="reservation-wrap">
+      <div class="reservation-info reveal-left">
+        <p class="section-eyebrow">Reserve a Table</p>
+        <h2 class="section-title">Book Your <span class="text-gold">Experience</span></h2>
+        <p>Whether it's an intimate dinner for two or a celebration with friends, we'll make sure every detail is perfect. Reserve your table in seconds.</p>
+
+        <div class="res-info-list">
+          <div class="res-info-item">
+            <div class="res-info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="res-info-text">
+              <strong>Opening Hours</strong>
+              <span>Mon–Thu: 12PM–10PM · Fri–Sat: 12PM–11:30PM · Sun: 1PM–9PM</span>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="res-info-text">
+              <strong>Phone Reservations</strong>
+              <span>+1 (555) 820-4400 — Available during business hours</span>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+            <div class="res-info-text">
+              <strong>Private Events</strong>
+              <span>Contact us directly for parties of 10+ or private dining room inquiries</span>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="res-info-text">
+              <strong>Confirmation</strong>
+              <span>You'll receive an email confirmation within 15 minutes of booking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reservation-form-wrap reveal-right">
+        <form id="reservation-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" autocomplete="name" />
+              <span class="form-error-msg" id="err-name"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@email.com" autocomplete="email" />
+              <span class="form-error-msg" id="err-email"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+              <span class="form-error-msg" id="err-phone"></span>
+            </div>
+            <div class="form-group">
+              <label for="guests">Number of Guests</label>
+              <input type="number" id="guests" name="guests" placeholder="2" min="1" max="20" />
+              <span class="form-error-msg" id="err-guests"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Preferred Date</label>
+              <input type="date" id="date" name="date" />
+              <span class="form-error-msg" id="err-date"></span>
+            </div>
+            <div class="form-group">
+              <label for="time">Preferred Time</label>
+              <select id="time" name="time">
+                <option value="">Select a time</option>
+                <option>12:00 PM</option><option>12:30 PM</option>
+                <option>1:00 PM</option><option>1:30 PM</option>
+                <option>2:00 PM</option><option>5:00 PM</option>
+                <option>5:30 PM</option><option>6:00 PM</option>
+                <option>6:30 PM</option><option>7:00 PM</option>
+                <option>7:30 PM</option><option>8:00 PM</option>
+                <option>8:30 PM</option><option>9:00 PM</option>
+              </select>
+              <span class="form-error-msg" id="err-time"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="special">Special Requests</label>
+            <textarea id="special" name="special" placeholder="Dietary restrictions, allergies, anniversary set-up, seating preference…"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fa-solid fa-calendar-check"></i>
+            Confirm Reservation
+          </button>
+        </form>
+
+        <div class="form-success" id="form-success">
+          <i class="fa-solid fa-circle-check"></i>
+          <h4>Your Table is Reserved!</h4>
+          <p>A confirmation has been sent to your email. We look forward to welcoming you to BistroFlow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= GALLERY ============================= -->
+  <section id="gallery">
+    <div class="section-header reveal" style="text-align:center">
+      <p class="section-eyebrow" style="justify-content:center">Gallery</p>
+      <h2 class="section-title">Inside <span class="text-gold">BistroFlow</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">Moments of beauty, flavour, and atmosphere. Click any image to explore.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=700&q=75" alt="Restaurant interior" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=75" alt="Plated dish" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=75" alt="Ambiance" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=700&q=75" alt="Cocktails" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=75" alt="Chef cooking" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558030006-450675393462?w=700&q=75" alt="Steak dish" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=700&q=75" alt="Dessert" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700&q=75" alt="Wine" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-label="Image lightbox">
+    <button id="lightbox-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-nav" id="lightbox-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <img id="lightbox-img" src="" alt="Gallery image" />
+    <button class="lightbox-nav" id="lightbox-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- ============================= TESTIMONIALS ============================= -->
+  <section id="testimonials">
+    <div class="section-header reveal" style="text-align:center">
+      <p class="section-eyebrow" style="justify-content:center">Guest Reviews</p>
+      <h2 class="section-title">What Our <span class="text-gold">Guests</span> Say</h2>
+    </div>
+
+    <div class="testimonial-slider">
+      <div class="testimonial-track">
+
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">An absolute gem. The duck confit was the finest I've had outside of Paris — perfectly balanced, with a gastrique that had real depth. Service was attentive without being intrusive. We'll be back.</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah M." loading="lazy" />
+              <div>
+                <div class="testimonial-author-name">Sarah M.</div>
+                <div class="testimonial-author-role">Food Critic</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">We celebrated our anniversary here and it couldn't have been more perfect. The staff remembered our dietary preferences from a previous visit. The lavender crème brûlée was ethereal.</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James & Anna K." loading="lazy" />
+              <div>
+                <div class="testimonial-author-name">James & Anna K.</div>
+                <div class="testimonial-author-role">Regular Guests</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">BistroFlow redefined what I thought a vegetarian tasting menu could be. The wild mushroom risotto alone was worth the visit. Chef Marcus stopped by our table — a genuinely warm human being.</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Priya N." loading="lazy" />
+              <div>
+                <div class="testimonial-author-name">Priya N.</div>
+                <div class="testimonial-author-role">Lifestyle Blogger</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">Hosted a business dinner for 8 here. The private area setup was flawless, the food arrived simultaneously for everyone, and the sommelier's wine pairing was inspired. Total professionals.</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="David T." loading="lazy" />
+              <div>
+                <div class="testimonial-author-name">David T.</div>
+                <div class="testimonial-author-role">CEO, TechVentures</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">★★★★☆</div>
+            <p class="testimonial-text">The tuna tartare has become a ritual for us every month. Creative, precise, and the ponzu gel is absolutely brilliant. Four stars only because parking nearby is difficult on weekends.</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Luisa R." loading="lazy" />
+              <div>
+                <div class="testimonial-author-name">Luisa R.</div>
+                <div class="testimonial-author-role">Monthly Regular</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slider-controls">
+        <button class="slider-btn" id="slider-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="slider-dots">
+          <div class="slider-dot active"></div>
+          <div class="slider-dot"></div>
+          <div class="slider-dot"></div>
+        </div>
+        <button class="slider-btn" id="slider-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FAQ ============================= -->
+  <section id="faq">
+    <div class="section-header reveal" style="text-align:center">
+      <p class="section-eyebrow" style="justify-content:center">FAQ</p>
+      <h2 class="section-title">Common <span class="text-gold">Questions</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">Everything you need to know before your visit.</p>
+    </div>
+
+    <div class="faq-grid">
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Do I need a reservation to dine at BistroFlow?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>Reservations are highly recommended, especially on Friday and Saturday evenings. We reserve a small number of walk-in seats daily, but availability cannot be guaranteed. Book online or call us at +1 (555) 820-4400.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Are pets allowed inside the restaurant?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>We love animals, but for health and safety compliance, only certified service animals are permitted inside the dining area. Our outdoor terrace is pet-friendly during warmer months — please let us know when booking.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Do you offer vegan or gluten-free meals?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>Absolutely. Our kitchen team is trained in allergen management and we can accommodate vegan, vegetarian, gluten-free, and most other dietary needs. Please note your requirements in the Special Requests field when reserving, or inform your server on arrival.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I host a private event at BistroFlow?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>Yes! Our private dining room accommodates up to 30 guests for exclusive events including corporate dinners, milestone celebrations, and intimate weddings. Email events@bistroflow.com for our private events brochure.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What is your cancellation policy?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>We ask for at least 24 hours' notice for cancellations. For parties of 6 or more, 48 hours is required. Late cancellations for large parties may incur a per-person fee. Simply call or email us to rearrange.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Is there a dress code at BistroFlow?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>We have a smart casual dress code. We want our guests to feel comfortable while maintaining the refined atmosphere we're known for. We ask that beach attire and sportswear not be worn in the dining room.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Do you offer a tasting menu or chef's menu?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>Yes — Chef Marcus offers a 5-course seasonal tasting menu available Thursday through Saturday evenings. The menu changes monthly based on the finest available seasonal produce. Wine pairing is available as an add-on.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Do you validate parking?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>We partner with the Meridian Parking Garage one block east of the restaurant to offer validated parking for guests. Simply bring your parking ticket to the host stand. Street parking is also available on surrounding blocks.</p></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================= CONTACT ============================= -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Get in Touch</p>
+      <h2 class="section-title">Find <span class="text-gold">Us</span></h2>
+      <p class="section-subtitle">We'd love to hear from you. Whether it's a question, special occasion, or feedback — reach out.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422937950147!2d-73.98784368459418!3d40.75889497932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1635000000000!5m2!1sen!2sus"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="BistroFlow location"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="contact-info-text">
+            <strong>Address</strong>
+            <span>142 Meridian Avenue, Midtown<br>New York, NY 10036</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="contact-info-text">
+            <strong>Phone</strong>
+            <span>+1 (555) 820-4400<br>Available during business hours</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="contact-info-text">
+            <strong>Email</strong>
+            <span>hello@bistroflow.com<br>events@bistroflow.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal-right">
+        <p class="section-eyebrow" style="margin-bottom:20px">Send a Message</p>
+        <form id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">Your Name</label>
+              <input type="text" id="c-name" name="c-name" placeholder="Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label for="c-email">Your Email</label>
+              <input type="email" id="c-email" name="c-email" placeholder="jane@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" name="c-subject" placeholder="Reservation inquiry, private event, feedback…" />
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="c-message" placeholder="How can we help you?" style="min-height:140px"></textarea>
+          </div>
+          <button type="submit" class="btn-submit" onclick="this.innerHTML='<i class=\'fa-solid fa-check\'></i> Message Sent!'; this.style.background='#4CAF50'; return false;">
+            <i class="fa-solid fa-paper-plane"></i>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">BistroFlow</a>
+        <p>A destination for elevated dining, warm hospitality, and the quiet pleasure of a perfectly composed meal. We welcome you to the table.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem"></i> About Us</a></li>
+          <li><a href="#menu"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem"></i> Our Menu</a></li>
+          <li><a href="#reservation"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem"></i> Reservations</a></li>
+          <li><a href="#gallery"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem"></i> Gallery</a></li>
+          <li><a href="#testimonials"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem"></i> Reviews</a></li>
+          <li><a href="#contact"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul class="footer-hours-list">
+          <li class="footer-hours-item"><span>Mon – Thu</span><span>12PM – 10PM</span></li>
+          <li class="footer-hours-item"><span>Friday</span><span>12PM – 11:30PM</span></li>
+          <li class="footer-hours-item"><span>Saturday</span><span>12PM – 11:30PM</span></li>
+          <li class="footer-hours-item"><span>Sunday</span><span>1PM – 9PM</span></li>
+          <li class="footer-hours-item"><span style="color:var(--gold)">Kitchen closes</span><span>30 min before</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <div class="newsletter-wrap">
+          <p>Get seasonal menu updates, chef specials, and exclusive offers delivered to your inbox.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email" aria-label="Newsletter email" />
+            <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>BistroFlow</span>. All rights reserved. Crafted with <span>♥</span> in New York.</p>
+      <p style="font-size:0.78rem;color:var(--muted)">Privacy Policy · Terms of Service · Accessibility</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/reservation.js"></script>
+  <script src="js/gallery.js"></script>
+
+</body>
+</html>
